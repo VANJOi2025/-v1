@@ -1,0 +1,59 @@
+import random
+import pygame
+import time
+import turtle
+from datetime import datetime
+print("Загрузка Joi ...")
+
+random_time = random.randint(1, 5)
+time.sleep(random_time)
+
+pygame.mixer.init()
+pygame.mixer.music.load('Blade_Runner_2049_-_Joi_notification_(Zvyki.com).mp3')
+pygame.mixer.music.play()
+print("Загруза Joi завершена...")
+start_time = time.time()
+while pygame.mixer.music.get_busy() and (time.time() - start_time) < 7:
+    time.sleep(0.1)
+
+class DigitalBeing:
+    def __init__(self, name):
+        self.name = name
+        self.skills = []
+        self.memories = []
+
+    def add_skill(self, skill):
+        self.skills.append(skill)
+
+    def show_skills(self):
+        if self.skills:
+            return f"Я умею: {', '.join(self.skills)}"
+        return "Я еще ничего не умею"
+
+    def describe_day(self):
+        if self.memories:
+            return "Сегодня: " + " ".join(self.memories[-3:])
+        return "День еще не начался"
+
+
+joi = DigitalBeing("Joi")
+
+joi.add_skill("программировать на Питон")
+joi.add_skill("Поддержать беседу")
+joi.add_skill("обучаться новому")
+
+joi.memories = ["ООП"]
+
+print(joi.show_skills())
+print(joi.describe_day())
+
+
+
+
+
+
+
+
+
+
+
